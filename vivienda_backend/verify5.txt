@@ -1,0 +1,21 @@
+﻿..\env\Scripts\python.exe : {"timestamp": "2026-07-25T21:06:25.646263+00:00", "level": "INFO", "service": 
+"lead-intelligence-api", "logger": "celery.app.trace", "event": "Task 
+apps.nurturing.tasks.enroll_nurture_flow[202ac066-e888-441d-90de-931f11193f99] succeeded in 0.026952899992465973s: 
+{'enrollment_id': '1ba29130-16a6-448e-9302-da0d0823391a', 'segment': 'insufficient_income'}"}
+At C:\Users\andre\AppData\Local\Temp\ps-script-ae78ead3-f8ee-4da8-a507-200331a3256d.ps1:107 char:1
++ ..\env\Scripts\python.exe manage.py shell -c "
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ({"timestamp": "...ient_income'}"}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{"timestamp": "2026-07-25T21:06:25.657433+00:00", "level": "INFO", "service": "lead-intelligence-api", "logger": 
+"celery.app.trace", "event": "Task apps.decisions.tasks.execute_decision[f3ca21ac-71a3-4cb2-8f44-43d59adcea9e] 
+succeeded in 0.04254739999305457s: {'decision_id': '7ad24d1f-a422-4858-a1c9-96f670d74927', 'decision_type': 
+'enroll_nurture'}"}
+38 objects imported automatically (use -v 2 for details).
+
+before: profiled 47.00 C enroll_nurture
+after: nurturing 57.00 C enroll_nurture
+decision_type: enroll_nurture | next_action: enroll_nurture
+assignments: []
+nurture: [('insufficient_income', 'active')]

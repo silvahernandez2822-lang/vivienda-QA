@@ -1,0 +1,77 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lead_intelligence
+      POSTGRES_USER: lead_intelligence
+      POSTGRES_PASSWORD: lead_intelligence
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgres://lead_intelligence:lead_intelligence@db:5432/lead_intelligence
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CELERY_TASK_ALWAYS_EAGER: "False"
+    volumes:
+      - ..:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: celery -A vivienda_backend worker -l info
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgres://lead_intelligence:lead_intelligence@db:5432/lead_intelligence
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CELERY_TASK_ALWAYS_EAGER: "False"
+    volumes:
+      - ..:/app
+    depends_on:
+      - db
+      - redis
+
+  beat:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: celery -A vivienda_backend beat -l info
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgres://lead_intelligence:lead_intelligence@db:5432/lead_intelligence
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CELERY_TASK_ALWAYS_EAGER: "False"
+    volumes:
+      - ..:/app
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  db_data:

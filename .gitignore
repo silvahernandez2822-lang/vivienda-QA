@@ -1,0 +1,128 @@
+# =========================================================================
+# Lead Intelligence Backend (vivienda) — .gitignore
+# =========================================================================
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ---- Virtual environments ----
+env/
+env-*/
+venv/
+venv-*/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ---- Django ----
+*.log
+*.pot
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static_root/
+
+# ---- Environment / secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Celery ----
+celerybeat-schedule
+celerybeat.pid
+
+# ---- Testing / coverage ----
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# ---- Type checkers / linters ----
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# ---- Jupyter / IPython ----
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ---- Docker ----
+docker/.env
+docker/**/pgdata/
+docker/**/redis-data/
+
+# ---- Node / Frontend (Vite + React, in frontend/) ----
+node_modules/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ---- Editors / IDEs ----
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.cursor/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Project-specific scratch files (created during manual API testing) ----
+token.txt
+lead_id.txt
+server_pid.txt
+server_out.log
+server_err.log
+*.tmp.txt
+
+# ---- Misc packaging ----
+.pdm.toml
+__pypackages__/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+.python-version

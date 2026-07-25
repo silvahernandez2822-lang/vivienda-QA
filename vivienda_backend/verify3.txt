@@ -1,0 +1,12 @@
+﻿38 objects imported automatically (use -v 2 for details).
+
+status: profiling
+affiliation_status: 'affiliate'
+income_range: ''
+city: 'Bogotß'
+max_budget: Decimal('220000000.00')
+has_down_payment: True
+purchase_horizon: '0_3_months'
+credit_status: 'self_reported_good'
+consent: True
+missing: ['income_range']
